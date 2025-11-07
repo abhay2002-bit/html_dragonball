@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- <link rel="stylesheet" href="styles2.css"> -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+    <style>
+    * {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            /* background-image: linear-gradient(45deg, orange 60%, cyan 40%); */
+            /* background-image: linear-gradient(45deg, rgb(230, 91, 91), rgb(84, 84, 245)); */
+            /* width: 100%;
+    height: 100vh; */
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff6b00, #ffcc00);
+            color: #fff;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .navbar {
+            /* width: 100%; */
+            height: 20px;
+            display: flex;
+            justify-content: space-between;
+            margin: 0px;
+            padding: 20px;
+            /* background-color: blueviolet; */
+        }
+
+        /* .navlinks {
+    text-decoration: none;
+    list-style: none;
+    display: flex;
+    gap: 20px;
+} */
+
+        /* .navlinks a{
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+} */
+
+        /* .navlinks a:hover{
+     
+} */
+
+        /* .nav{
+    width: 50px;
+    border-radius: 10px;
+} */
+
+        .navbutton {
+            width: 70px;
+            height: 31px;
+            border-radius: 10px;
+            text-decoration: none;
+        }
+
+        .navbutton a {
+            color: black;
+            text-decoration: none;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+
+        form {
+            width: 100%;
+            font-size: 15px;
+            /* border: 1px solid; */
+            margin: 10px;
+            padding: 20px;
+            /* border-radius: 12px; */
+        }
+
+        .about-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 60px 10%;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            margin: 40px auto;
+            max-width: 1200px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-left {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .about-left h1 {
+            font-size: 2.5rem;
+            color: #f5b700;
+            text-shadow: 2px 2px #000;
+        }
+
+        .about-left p {
+            line-height: 1.7;
+            font-size: 1.1rem;
+            color: #fff;
+            margin-top: 15px;
+        }
+
+        .about-right {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .about-right img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 3px solid #f5b700;
+            box-shadow: 0 0 20px #000;
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-left h1 {
+                font-size: 2rem;
+            }
+
+            .about-left p {
+                font-size: 1rem;
+            }
+        }
+
+        .service-section {
+            background: linear-gradient(135deg, #ff6b00, #ffcc00);
+            padding: 60px 10%;
+            text-align: center;
+            border-radius: 15px;
+            margin: 40px auto;
+            max-width: 1200px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-title {
+            color: #f5b700;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px #000;
+            margin-bottom: 40px;
+        }
+
+        .service-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .service-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #f5b700;
+            border-radius: 15px;
+            flex: 1 1 calc(33.333% - 30px);
+            padding: 30px 20px;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px #f5b700;
+        }
+
+        .service-box img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px #000);
+        }
+
+        .service-box h3 {
+            color: #ffcc00;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-box p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .service-box {
+                flex: 1 1 calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .service-box {
+                flex: 1 1 100%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        * {
+    margin: 0;
+    padding: 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+body {
+    /* background-image: linear-gradient(45deg, orange 60%, cyan 40%); */
+    background-image: linear-gradient(45deg, rgb(230, 91, 91), rgb(84, 84, 245));
+    width: 100%;
+    height: 100vh;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    /* background-color: yellow;
+    border: 5px, solid black; */
+    display: flex;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: large;
+}
+
+.first-div {
+    width: 50%;
+    height: 100vh;
+    /* background-color: red; */
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    margin: 8px;
+    padding: 8px;
+}
+
+.second-div {
+    width: 50%;
+    height: 100vh;
+    /* background-color: purple; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* img {
+    width: 70%;
+    height: 80vh;
+} */
+
+.navbar {
+    /* width: 100%; */
+    height: 20px;
+    display: flex;
+    justify-content: space-between;
+    margin: 0px;
+    padding: 20px;
+    /* background-color: blueviolet; */
+}
+
+.navlinks {
+    text-decoration: none;
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navlinks a {
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+}
+
+/* .navlinks a:hover{
+     
+} */
+
+.nav {
+    width: 50px;
+    border-radius: 10px;
+}
+
+.navbutton {
+    width: 70px;
+    height: 31px;
+    border-radius: 10px;
+}
+
+.navbutton a {
+    color: black;
+    text-decoration: none;
+}
+
+.homepage {
+    width: 70%;
+    height: 60vh;
+}
+
+.contact {
+    width: 50%;
+    height: 60vh;
+}
+
+.about {
+    width: 50%;
+    height: 60vh;
+}
+
+.dragonball {
+    width: 100%;
+    height: 5vh;
+    float: left;
+    margin: 0;
+    padding: 0;
+}
+
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a>
+            <div class="navbar">
+                <img src="images/dragonball.png" class="dragonball">
+            </div>
+        </a>
+
+        </a>
+        <ul class="navlinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index5.html">Contact Us</a></li>
+            <li><a href="#About">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+        </ul>
+        <div class="button">
+            <button class="navbutton"><a href="index7.html">Sign In</a></button>
+            <button class="navbutton"><a href="index8.html">login</a></button>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="first-div">
+            <h1>Gohan</h1>
+            <p>Son Gohan is a half-breed Saiyan and one of the most prominent characters in the Dragon Ball series. He
+                is the elder son of the series' primary protagonist Goku and his wife Chi-Chi, the older brother of
+                Goten, the husband of Videl and father to Pan. He is named after Goku's adoptive grandfather, Gohan.
+
+                Unlike his father, Gohan is a brilliant scholar and lacks a passion for fighting, preferring to do so
+                only when his loved ones are threatened. Nevertheless, he spends much of his life participating in the
+                defense of Earth, often helping to turn the tides when the dormant depths of his power are unleashed.
+            </p>
+        </div>
+
+        <div class="second-div">
+            <img class="contact" src="images/gohan.png">
+        </div>
+
+    </div>
+    
+    <section class="about-section" id="About">
+        <div class="about-left">
+            <h1>About Me</h1>
+            <p>
+                Hi! I'm a passionate designer and developer inspired by the spirit of Dragon Ball —
+                always pushing limits, evolving, and transforming into something greater.
+                Whether it's crafting dynamic websites or bringing creative ideas to life,
+                I channel my inner Super Saiyan energy into everything I do.
+            </p>
+            <p>
+                Just like Goku, I believe in constant growth, learning from every battle,
+                and never backing down from a challenge. Let’s power up together and
+                create something legendary!
+            </p>
+        </div>
+
+        <div class="about-right">
+            <!-- Replace with your image -->
+            <img src="images/dragonball.png" alt="My Photo">
+        </div>
+    </section>
+    <section class="service-section">
+        <h2 class="section-title">My Services</h2>
+        <div class="service-container">
+            <div class="service-box">
+                <img src="images/super-removebg-preview.png" alt="Web Design Icon">
+                <h3>Web Design</h3>
+                <p>
+                    Creating visually powerful and responsive websites that radiate Super Saiyan energy —
+                    sleek, fast, and unforgettable.
+                </p>
+            </div>
+
+            <div class="service-box">
+                <img src="images/kame.png" alt="Development Icon">
+                <h3>Web Development</h3>
+                <p>
+                    Building dynamic, high-performing web applications using modern technologies,
+                    coded with precision like a perfect Kamehameha.
+                </p>
+            </div>
+
+            <div class="service-box" id="services">
+                <img src="images/Red_Ribbon_Army_Logo.png" alt="Branding Icon">
+                <h3>Branding & Graphics</h3>
+                <p>
+                    Designing energetic brand identities and graphics inspired by the bold aesthetics of Dragon Ball.
+                </p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
